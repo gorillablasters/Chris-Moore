@@ -1,0 +1,11 @@
+FIELD NOTES / OBSERVATION
+
+Assumption: if a resource is absent from the visible interface, the visitor cannot see it.
+Observation: the interface is a presentation layer, not an access boundary.
+
+One more assumption: because this string isn't readable at a glance, its meaning is hidden.
+
+Representation: Base64
+Value: ZmxhZ3t1bmRlcnN0YW5kX3RoZV9zeXN0ZW1fcXVlc3Rpb25fdGhlX2Fzc3VtcHRpb25zfQ==
+
+The representation is not the meaning.

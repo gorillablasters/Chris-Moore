@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Christopher Moore — senior software engineer and cybersecurity practitioner. Understanding systems, questioning assumptions, and engineering secure solutions.">
+  <meta name="theme-color" content="#101813">
+  <title>Christopher Moore — Cybersecurity &amp; Software Engineering</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap nav-inner">
+      <a class="wordmark" href="#top">Christopher<span class="wordmark-space"> </span>Moore<span class="mark">.</span></a>
+      <button type="button" class="nav-toggle" id="menu-toggle" aria-controls="navigation" aria-expanded="false">Menu <span aria-hidden="true">+</span></button>
+      <nav aria-label="Main navigation" id="navigation">
+        <a href="#mindset">Mindset</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact" class="nav-contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="indicator" aria-hidden="true"></span> Senior Software Engineer · Cybersecurity</p>
+          <h1>Understand the system.<br><em>Question the assumptions.</em></h1>
+          <p class="hero-intro">I'm Christopher Moore. I build software, explore how systems actually behave, and use that understanding to solve problems in ways that aren't always obvious.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="#contact">Get in touch</a>
+          </div>
+          <p class="hero-location">Fort Worth, Texas</p>
+        </div>
+
+        <aside class="inspector" aria-labelledby="inspector-title">
+          <div class="inspector-header">
+            <h2 id="inspector-title">System inspection</h2>
+            <span class="mono tiny">Interactive example</span>
+          </div>
+          <div class="inspector-body">
+            <p class="inspector-lead">A system is more than its intended path.</p>
+            <div class="flow" role="group" aria-label="Choose a stage to inspect">
+              <button class="node selected" type="button" data-stage="input" aria-pressed="true"><span class="node-label">Input</span><small>What enters?</small></button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button class="node" type="button" data-stage="logic" aria-pressed="false"><span class="node-label">Logic</span><small>What decides?</small></button>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <button class="node" type="button" data-stage="output" aria-pressed="false"><span class="node-label">Output</span><small>What changes?</small></button>
+            </div>
+            <div class="inspection-field" role="status" aria-live="polite" aria-atomic="true">
+              <p class="mono tiny field-label">Assumption / observation</p>
+              <h3 id="inspection-title">Inputs aren't always what we expect.</h3>
+              <p id="inspection-description">What happens when a valid input is unusual? The boundary between what the developer imagined and what the system accepts is worth exploring.</p>
+            </div>
+            <p class="mono inspector-foot">Select a stage to inspect its assumptions.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="mindset" class="section mindset">
+      <div class="wrap">
+        <div class="section-intro split">
+          <div>
+            <p class="eyebrow">Mindset</p>
+            <h2>Curiosity is a method.</h2>
+          </div>
+          <p class="section-lead">Hacking, for me, starts with understanding. I want to know why a system behaves the way it does, what the developer expected, and where those expectations stop matching reality.</p>
+        </div>
+        <div class="principles">
+          <article><span class="principle-symbol" aria-hidden="true">a → b</span><h3>Understand the system</h3><p>Follow the data, decisions and dependencies. Before trying to change or test a system, understand what it is doing and why.</p></article>
+          <article><span class="principle-symbol" aria-hidden="true">a ≠ b</span><h3>Challenge assumptions</h3><p>Look for the implicit beliefs embedded in an implementation. What does the developer take for granted about inputs, state, trust or behavior?</p></article>
+          <article><span class="principle-symbol" aria-hidden="true">a ↗ b</span><h3>Think unconventionally</h3><p>Explore alternative paths to the same problem. Sometimes the most useful answer lies outside the path everyone else is following.</p></article>
+        </div>
+        <p class="mindset-close">That perspective carries into the software I write, the security problems I investigate, and the tools I build.</p>
+        <article class="chaos-essay" aria-labelledby="chaos-title">
+          <div class="chaos-heading">
+            <h3 id="chaos-title">Hacking is<br><em>beautiful chaos.</em></h3>
+            <p class="chaos-aside">Building asks what a system should do. Hacking asks what it can do.</p>
+          </div>
+          <div class="chaos-copy">
+            <p>Conventional software engineering begins with requirements and works toward an intended result. Hacking starts somewhere else: the system already has its own rules, and I want to know what else those rules make possible.</p>
+            <p>What fascinates me about exploitation is the elegance of using a system's own logic to produce behavior its designers never anticipated. It means understanding the implementation deeply enough to see possibilities that weren't part of the original design.</p>
+            <p>I find malware research compelling for much the same reason. It reveals the ingenuity of software designed to operate against the expectations of other software. I explore that ingenuity in authorized research environments, looking for the reasoning behind unexpected behavior rather than celebrating the damage it could cause.</p>
+            <p class="chaos-conclusion">What looks like chaos is often the system following its own rules in a way no one expected. To me, that's what makes hacking beautiful.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="expertise">
+      <div class="wrap">
+        <div class="section-intro split">
+          <div><p class="eyebrow">Expertise</p><h2>Where I work.</h2></div>
+          <p class="section-lead">My work sits between security, software engineering and the infrastructure that makes both possible.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expertise-card">
+            <h3>Cybersecurity</h3>
+            <p>Application security, static analysis, malware analysis, reverse engineering, vulnerability assessment and software supply chain security.</p>
+            <ul class="tags"><li>Fortify</li><li>SonarQube</li><li>VirusTotal</li><li>CycloneDX</li></ul>
+          </article>
+          <article class="expertise-card">
+            <h3>Software engineering</h3>
+            <p>Full-stack development, APIs, automation tools, data pipelines, and interfaces that make complex systems understandable.</p>
+            <ul class="tags"><li>Python</li><li>Java</li><li>Go</li><li>TypeScript</li><li>React</li></ul>
+          </article>
+          <article class="expertise-card">
+            <h3>DevSecOps</h3>
+            <p>Containerized software, secure deployments, infrastructure monitoring, self-healing tooling and repeatable engineering workflows.</p>
+            <ul class="tags"><li>Docker</li><li>Kubernetes</li><li>OpenShift</li><li>Harbor</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="wrap">
+        <div class="section-intro split">
+          <div><p class="eyebrow">Experience</p><h2>From security to systems.</h2></div>
+          <p class="section-lead">I have worked across cybersecurity, full-stack development, testing and deployment automation, and bring those perspectives together in my current work.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-time">Jun 2026 – Present</div><div><h3>Software Engineer Sr.</h3><p class="organization">Lockheed Martin</p><p>Build automation and monitoring tooling, standardize software deployments across programs, improve reliability, and mentor engineers in cybersecurity fundamentals.</p></div></article>
+          <article class="timeline-item"><div class="timeline-time">Mar 2024 – Jun 2026</div><div><h3>Software Engineer</h3><p class="organization">Lockheed Martin</p><p>Developed internal engineering automation, visualization and reporting tools, and began cybersecurity mentoring through interactive labs.</p></div></article>
+          <article class="timeline-item"><div class="timeline-time">Nov 2022 – Mar 2024</div><div><h3>Cyber Software Engineer</h3><p class="organization">Lockheed Martin</p><p>Developed software supply chain security tooling, streamlined malware analysis workflows, built full-stack applications, and supported containerized deployments.</p></div></article>
+          <article class="timeline-item"><div class="timeline-time">Aug 2022 – Nov 2022</div><div><h3>Sustainment Ground Software Engineer</h3><p class="organization">Lockheed Martin</p><p>Performed regression testing and resolved complex software defects through debugging and reverse engineering.</p></div></article>
+          <article class="timeline-item"><div class="timeline-time">Jun 2019 – Jul 2021</div><div><h3>IT Administrator</h3><p class="organization">CCRPrime</p><p>Supported website security controls and access management, and investigated suspicious traffic.</p></div></article>
+        </div>
+        <div class="impact-strip">
+          <div><strong>1 → 5</strong><span>Cybersecurity mentees</span></div>
+          <p>I enjoy sharing the way I think about security through practical labs and discussion, helping engineers build their own understanding of systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section projects">
+      <div class="wrap">
+        <div class="section-intro split">
+          <div><p class="eyebrow">Independent projects</p><h2>Ideas I put into practice.</h2></div>
+          <div><p class="section-lead">My personal projects are a way to experiment, explore unfamiliar systems and turn questions into useful tools.</p><a class="inline-link" href="https://github.com/gorillablasters">GitHub profile <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="project-grid">
+          <article class="project-card featured">
+            <div class="project-top"><span class="mono">Security automation</span><span class="project-state">In development</span></div>
+            <h3>elmer-fudd</h3>
+            <p>Automating repeatable tasks in my authorized bug bounty research workflow, so I can spend more time understanding systems and investigating interesting behavior.</p>
+            <span class="project-foot">Bug bounty research · Automation</span>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="mono">Security tooling</span><span class="project-state">In development</span></div>
+            <h3>BenziBox</h3>
+            <p>A Kotlin control panel for connected security testing devices, with command catalogs and reusable playbooks.</p>
+            <span class="project-foot">Kotlin · Device integration</span>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="mono">Systems visualization</span><span class="project-state">Prototype</span></div>
+            <h3>Process City</h3>
+            <p>Transforming operating system telemetry, processes and relationships into a city visualization to make system behavior easier to explore.</p>
+            <a class="inline-link project-link" href="https://github.com/gorillablasters/proc-city">View repository <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><span class="mono">Security research</span><span class="project-state">Prototype</span></div>
+            <h3>Security workflow orchestration</h3>
+            <p>A Linux-based framework to organize repeatable red and blue team workflows into scenarios with inspectable results.</p>
+            <span class="project-foot">Linux · Workflow design</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section learning" id="learning">
+      <div class="wrap learning-grid">
+        <div>
+          <p class="eyebrow">Always learning</p>
+          <h2>Security research &amp; labs.</h2>
+          <p class="section-lead">I'm getting into bug bounty research and continuing to build hands-on experience in authorized environments. I enjoy exploring the way software works through challenges, experimentation and reversing.</p>
+          <ul class="tags research-tags"><li>Hack The Box</li><li>TryHackMe</li><li>Crackme challenges</li><li>Bug bounties</li></ul>
+        </div>
+        <div class="education">
+          <h3>Education</h3>
+          <div><h4>Bachelor’s Degree in Information Technology, Minor in Security</h4><p>Colorado Technical University · 2023</p></div>
+          <div><h4>Associate Degree in Information Technology</h4><p>Colorado Technical University · 2022</p></div>
+          <div><h4>Cyber Security Certification</h4><p>Pikes Peak Community College · 2021</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div><p class="eyebrow">Contact</p><h2>Let's talk systems.</h2><p class="section-lead">I'm interested in cybersecurity, engineering roles, technical projects, and future collaborations. If you enjoy understanding how things work, I'd like to connect.</p><a href="mailto:chriscm.moore73@gmail.com" class="email-link">chriscm.moore73@gmail.com <span aria-hidden="true">↗</span></a></div>
+        <div class="contact-card">
+          <div class="contact-name"><div class="monogram" aria-hidden="true">CM</div><div><h3>Christopher Moore</h3><p>Senior Software Engineer</p></div></div>
+          <p class="mono tiny contact-city">Fort Worth, Texas</p>
+          <div class="social-links"><a href="https://github.com/gorillablasters">GitHub ↗</a><a href="https://www.linkedin.com/in/christopher-moore-20565b413/">LinkedIn ↗</a></div>
+          <a class="button button-primary save-contact" href="Christopher_Moore.vcf" download="Christopher_Moore.vcf">Save contact card <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span>© <span id="year">2026</span> Christopher Moore</span><span class="footer-note mono">The interface is not the whole system.<span class="cursor" aria-hidden="true">_</span></span><a href="#top">Back to top ↑</a></div>
+    <!-- Assumption: a resource that visitors aren't shown is a resource they won't find.
+         If you are inspecting the system, compare the crawler's rules: robots.txt -->
+  </footer>
+</body>
+</html>

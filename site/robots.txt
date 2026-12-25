@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /field-notes/observation.txt
+
+# A request to crawlers is not an access-control mechanism.
