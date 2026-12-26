@@ -259,15 +259,76 @@ nav a:hover{color:var(--text)}
 .direction-model {min-width:0;display:grid;gap:18px;border:1px solid #2e4969;background:#0a1526;border-radius:8px;padding:19px}
 .direction-row h4 {display:flex;justify-content:space-between;align-items:center;gap:9px;color:var(--text);font-size:.85rem;font-weight:650;margin-bottom:8px}
 .direction-caption {font-family:var(--mono);font-size:.71rem;font-weight:500;color:var(--muted)}
-.direction-track {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;position:relative;isolation:isolate}
+.direction-track {--energy-cycle:6.4s;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:center;position:relative;isolation:isolate}
 .direction-track::before {content:"";position:absolute;top:50%;left:0;right:0;z-index:-1;height:1px;background:#2e4969}
-.direction-track::after {content:"";position:absolute;top:calc(50% - 1px);left:0;width:14%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#75bcff,transparent);z-index:-1;box-shadow:0 0 9px #75bcff;animation:trace-forward 3.2s ease-in-out infinite}
-.direction-track.backward::after {animation:trace-backward 3.2s ease-in-out .42s infinite}
+.direction-track::after {content:"";position:absolute;top:calc(50% - 1px);left:0;width:14%;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#75bcff,transparent);z-index:-1;box-shadow:0 0 9px #75bcff;animation:trace-forward var(--energy-cycle) linear infinite}
+.direction-track.backward::after {animation:trace-backward var(--energy-cycle) linear infinite}
 .direction-node {background:#15243b;border:1px solid #344f72;border-radius:6px;padding:10px 4px;text-align:center;font-size:clamp(.65rem,1.17vw,.85rem);font-weight:650;white-space:normal;overflow-wrap:anywhere;line-height:1.25;min-height:42px;display:grid;place-items:center}
 .direction-node.destination {background:#1b3659;border-color:#4778ad;color:var(--accent)}
 .direction-arrow {color:var(--accent);font-family:var(--mono);font-size:1rem;text-shadow:0 0 12px rgba(117,188,255,.4)}
-@keyframes trace-forward {0%,10%{left:0;opacity:0}20%{opacity:.9}85%{opacity:.9}95%,100%{left:86%;opacity:0}}
-@keyframes trace-backward {0%,10%{left:86%;opacity:0}20%{opacity:.9}85%{opacity:.9}95%,100%{left:0;opacity:0}}
+/* Both tracks share one round-trip cycle. The backward path is the exact
+   horizontal mirror of the forward path, at every keyframe. */
+@keyframes trace-forward {
+  0%,100% {left:7%;opacity:.22}
+  12.5%,87.5% {left:25%;opacity:1}
+  25%,75% {left:43%;opacity:.28}
+  37.5%,62.5% {left:61%;opacity:1}
+  50% {left:79%;opacity:.22}
+}
+@keyframes trace-backward {
+  0%,100% {left:79%;opacity:.22}
+  12.5%,87.5% {left:61%;opacity:1}
+  25%,75% {left:43%;opacity:.28}
+  37.5%,62.5% {left:25%;opacity:1}
+  50% {left:7%;opacity:.22}
+}
+
+/* Node illumination: origin -> center -> destination -> center -> origin.
+   Pair the left node above with the right node below, and vice versa.
+   The directional pulse peaks halfway between each pair of illuminated nodes. */
+.direction-node {
+  --energy-rest:#15243b;--energy-border:#344f72;--energy-text:var(--text);
+  --energy-lit:#214b78;--energy-lit-border:#9bd0ff;
+  --energy-glow:0 0 17px rgba(117,188,255,.42), inset 0 0 13px rgba(117,188,255,.17);
+  animation-duration:var(--energy-cycle);animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+}
+.direction-node.destination {
+  --energy-rest:#1b3659;--energy-border:#4778ad;--energy-text:var(--accent);
+}
+.direction-track.forward > .direction-node:nth-child(1),
+.direction-track.backward > .direction-node:nth-child(5) {animation-name:energy-origin}
+.direction-track > .direction-node:nth-child(3) {animation-name:energy-center}
+.direction-track.forward > .direction-node:nth-child(5),
+.direction-track.backward > .direction-node:nth-child(1) {animation-name:energy-destination}
+@keyframes energy-origin {
+  0%,100% {background:var(--energy-lit);border-color:var(--energy-lit-border);color:#dce9ff;box-shadow:var(--energy-glow)}
+  25%,50%,75% {background:var(--energy-rest);border-color:var(--energy-border);color:var(--energy-text);box-shadow:none}
+}
+@keyframes energy-center {
+  0%,50%,100% {background:var(--energy-rest);border-color:var(--energy-border);color:var(--energy-text);box-shadow:none}
+  25%,75% {background:var(--energy-lit);border-color:var(--energy-lit-border);color:#dce9ff;box-shadow:var(--energy-glow)}
+}
+@keyframes energy-destination {
+  0%,25%,75%,100% {background:var(--energy-rest);border-color:var(--energy-border);color:var(--energy-text);box-shadow:none}
+  50% {background:var(--energy-lit);border-color:var(--energy-lit-border);color:#dce9ff;box-shadow:var(--energy-glow)}
+}
+.direction-track .direction-arrow {
+  animation-duration:var(--energy-cycle);animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+}
+.direction-track.forward > .direction-arrow:nth-child(2),
+.direction-track.backward > .direction-arrow:nth-child(4) {animation-name:energy-connection-first}
+.direction-track.forward > .direction-arrow:nth-child(4),
+.direction-track.backward > .direction-arrow:nth-child(2) {animation-name:energy-connection-second}
+@keyframes energy-connection-first {
+  0%,25%,50%,75%,100% {color:var(--accent);text-shadow:0 0 5px rgba(117,188,255,.15)}
+  12.5%,87.5% {color:#dce9ff;text-shadow:0 0 12px #75bcff,0 0 20px #75bcff}
+}
+@keyframes energy-connection-second {
+  0%,25%,50%,75%,100% {color:var(--accent);text-shadow:0 0 5px rgba(117,188,255,.15)}
+  37.5%,62.5% {color:#dce9ff;text-shadow:0 0 12px #75bcff,0 0 20px #75bcff}
+}
 
 /* Motion is purposeful and subtle; CSS works even without JavaScript. */
 .hero::before {animation:pan-grid 16s linear infinite}
@@ -317,6 +378,8 @@ body.motion-paused *,body.motion-paused *::before,body.motion-paused *::after {a
  .section {border:0}
 }
 .direction-model.observe-motion:not(.in-view) .direction-track::after {animation-name:none;opacity:0}
+.direction-model.observe-motion:not(.in-view) .direction-node,
+.direction-model.observe-motion:not(.in-view) .direction-arrow {animation-name:none}
 @media print {
  .timeline-time,.timeline-item p,.organization,.principles p,.mindset-close,.impact-strip strong,.impact-strip span,.inline-link,.email-link,.principle-symbol,.project-card h3,.expertise-card h3,.chaos-essay h3 {color:black!important}
 }
