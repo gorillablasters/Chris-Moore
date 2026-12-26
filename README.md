@@ -21,11 +21,11 @@ Open http://localhost:8000. The portfolio content also renders without a build s
 
 ## Included
 
-- Mindset, personal essay “Hacking is beautiful chaos,” and interactive system inspection example
+- Mindset, reverse-the-journey philosophy, personal essay “Hacking is beautiful chaos,” and interactive system inspection example
 - Technical expertise, experience, independent projects, security learning, and education
 - Clickable email, GitHub, LinkedIn, and downloadable contact card
-- Responsive layout and print stylesheet
-- An intentionally hidden, static CTF-style puzzle
+- Responsive all-dark navy/blue layout, continuously looping ambient CSS animations with reduced-motion support and a pause control, and a printer-friendly stylesheet
+- A visible CTF invitation with an optional hint leading to an intentionally hidden, static puzzle
 
 The puzzle is a fictional challenge using only public files in this site. It does not require contacting another system, bypassing an actual access control, scanning a server, or using credentials. There are no real secrets. Do not post the owner notes publicly; they contain instructions for administering the puzzle.
 

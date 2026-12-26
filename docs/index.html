@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Christopher Moore — senior software engineer and cybersecurity practitioner. Understanding systems, questioning assumptions, and engineering secure solutions.">
-  <meta name="theme-color" content="#101813">
+  <meta name="theme-color" content="#081121">
   <title>Christopher Moore — Cybersecurity &amp; Software Engineering</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
@@ -35,7 +35,7 @@
             <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
             <a class="button button-secondary" href="#contact">Get in touch</a>
           </div>
-          <p class="hero-location">Fort Worth, Texas</p>
+          <div class="hero-meta"><p class="hero-location">Fort Worth, Texas</p><a class="hero-ctf" href="#ctf">CTF challenge: find the hidden flag <span aria-hidden="true">↘</span></a></div>
         </div>
 
         <aside class="inspector" aria-labelledby="inspector-title">
@@ -77,6 +77,27 @@
           <article><span class="principle-symbol" aria-hidden="true">a ≠ b</span><h3>Challenge assumptions</h3><p>Look for the implicit beliefs embedded in an implementation. What does the developer take for granted about inputs, state, trust or behavior?</p></article>
           <article><span class="principle-symbol" aria-hidden="true">a ↗ b</span><h3>Think unconventionally</h3><p>Explore alternative paths to the same problem. Sometimes the most useful answer lies outside the path everyone else is following.</p></article>
         </div>
+        <article class="reverse-philosophy" aria-labelledby="reverse-title">
+          <div class="reverse-copy">
+            <h3 id="reverse-title">Reverse the journey.</h3>
+            <p class="reverse-quote">Software engineering starts with a problem and moves toward a solution. Hacking starts with a solution and moves toward the problem that created it.</p>
+            <p>I like working backward from what already exists, tracing decisions, constraints and assumptions until I understand why the system was built that way. Understanding the problem behind the solution gives me a different perspective on both.</p>
+          </div>
+          <div class="direction-model" aria-label="Engineering moves from problem to solution; hacking investigates from solution back to problem.">
+            <div class="direction-row">
+              <h4>Software engineering <span class="direction-caption">Forward</span></h4>
+              <div class="direction-track forward" aria-label="Problem, design, solution">
+                <span class="direction-node">Problem</span><span class="direction-arrow" aria-hidden="true">→</span><span class="direction-node">Design</span><span class="direction-arrow" aria-hidden="true">→</span><span class="direction-node destination">Solution</span>
+              </div>
+            </div>
+            <div class="direction-row">
+              <h4>Hacking <span class="direction-caption">Backward</span></h4>
+              <div class="direction-track backward" aria-label="Solution, assumptions, underlying problem">
+                <span class="direction-node destination">Problem</span><span class="direction-arrow" aria-hidden="true">←</span><span class="direction-node">Assumptions</span><span class="direction-arrow" aria-hidden="true">←</span><span class="direction-node">Solution</span>
+              </div>
+            </div>
+          </div>
+        </article>
         <p class="mindset-close">That perspective carries into the software I write, the security problems I investigate, and the tools I build.</p>
         <article class="chaos-essay" aria-labelledby="chaos-title">
           <div class="chaos-heading">
@@ -191,6 +212,22 @@
       </div>
     </section>
 
+    <section class="ctf-section" id="ctf" aria-labelledby="ctf-title">
+      <div class="wrap">
+        <div class="ctf-invite">
+          <div class="ctf-main">
+            <p class="mono ctf-eyebrow"><span class="ctf-signal" aria-hidden="true"></span> CTF challenge · Beginner</p>
+            <h2 id="ctf-title">The interface is not the whole system.</h2>
+            <p>I've hidden a flag somewhere on this website. Can you find it? Question what is visible, explore what isn't, and follow the clues.</p>
+          </div>
+          <details class="ctf-hint">
+            <summary>Need a hint?</summary>
+            <p>Look at what the browser receives, not just what it renders. The HTML source contains a clue that isn't on the rendered page.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="section contact" id="contact">
       <div class="wrap contact-grid">
         <div><p class="eyebrow">Contact</p><h2>Let's talk systems.</h2><p class="section-lead">I'm interested in cybersecurity, engineering roles, technical projects, and future collaborations. If you enjoy understanding how things work, I'd like to connect.</p><a href="mailto:chriscm.moore73@gmail.com" class="email-link">chriscm.moore73@gmail.com <span aria-hidden="true">↗</span></a></div>
@@ -204,7 +241,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <div class="wrap footer-inner"><span>© <span id="year">2026</span> Christopher Moore</span><span class="footer-note mono">The interface is not the whole system.<span class="cursor" aria-hidden="true">_</span></span><a href="#top">Back to top ↑</a></div>
+    <div class="wrap footer-inner"><span>© <span id="year">2026</span> Christopher Moore</span><span class="footer-note mono">The interface is not the whole system.<span class="cursor" aria-hidden="true">_</span></span><button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false" hidden>Pause animations</button><a href="#top">Back to top ↑</a></div>
     <!-- Assumption: a resource that visitors aren't shown is a resource they won't find.
          If you are inspecting the system, compare the crawler's rules: robots.txt -->
   </footer>

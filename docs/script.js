@@ -25,6 +25,12 @@ for (const node of nodes) {
     }
     document.getElementById("inspection-title").textContent = stage.title;
     document.getElementById("inspection-description").textContent = stage.description;
+    const field = document.querySelector(".inspection-field");
+    if (field) {
+      field.classList.remove("stage-refresh");
+      void field.offsetWidth;
+      field.classList.add("stage-refresh");
+    }
   });
 }
 const menu = document.getElementById("menu-toggle");
@@ -40,3 +46,26 @@ menu.addEventListener("click", () => {
 for (const a of navigation.querySelectorAll("a")) a.addEventListener("click", closeMenu);
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Provide an explicit pause control in addition to the OS reduced-motion preference.
+const motionToggle = document.getElementById("motion-toggle");
+if (motionToggle) {
+  motionToggle.hidden = false;
+  motionToggle.addEventListener("click", () => {
+    const paused = document.body.classList.toggle("motion-paused");
+    motionToggle.setAttribute("aria-pressed", String(paused));
+    motionToggle.textContent = paused ? "Resume animations" : "Pause animations";
+  });
+}
+
+// Start each directional trace when the diagram reaches the viewport, not on page load.
+const directionModel = document.querySelector(".direction-model");
+if (directionModel && "IntersectionObserver" in window) {
+  directionModel.classList.add("observe-motion");
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle("in-view", entry.isIntersecting);
+    }
+  }, {threshold: 0.2});
+  observer.observe(directionModel);
+}
